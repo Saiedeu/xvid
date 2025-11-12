@@ -1,0 +1,21 @@
+<?php
+header('Content-Type: application/xml; charset=utf-8');
+
+$baseUrl = 'https://' . ($_SERVER['HTTP_HOST'] ?? 'localhost:5000');
+
+echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
+?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+    <url>
+        <loc><?php echo $baseUrl; ?>/</loc>
+        <changefreq>daily</changefreq>
+        <priority>1.0</priority>
+        <lastmod><?php echo date('Y-m-d'); ?></lastmod>
+    </url>
+    <url>
+        <loc><?php echo $baseUrl; ?>/admin/login.php</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.3</priority>
+        <lastmod><?php echo date('Y-m-d'); ?></lastmod>
+    </url>
+</urlset>
